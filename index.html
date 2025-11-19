@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Mỹ Phẩm 15 Sản Phẩm</title> 
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <header>🌸 Shop Mỹ Phẩm Cao Cấp 🌸</header>
+
+    <div class="container">
+        <div class="product">
+            <h3>✨ Nước Tẩy Trang L'Oréal</h3>
+            <p>Giá: 155.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Nước Tẩy Trang L\'Oréal', 155000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>🧴 Sữa Rửa Mặt Hada Labo</h3>
+            <p>Giá: 98.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Sữa Rửa Mặt Hada Labo', 98000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>💄 Son Romand</h3>
+            <p>Giá: 165.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Son Romand', 165000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>🌿 Mặt Nạ Cocoon</h3>
+            <p>Giá: 110.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Mặt Nạ Cocoon', 110000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>☁️ Bông Tẩy Trang</h3>
+            <p>Giá: 25.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Bông Tẩy Trang', 25000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>💖 Son Dưỡng Môi</h3>
+            <p>Giá: 120.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Son Dưỡng Môi', 120000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>💧 Kem Dưỡng Ẩm</h3>
+            <p>Giá: 299.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Kem Dưỡng Ẩm', 299000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>🌸 Nước Hoa Hương Hoa</h3>
+            <p>Giá: 320.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Nước Hoa Hương Hoa', 320000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>🌟 Mặt Nạ Ngọc Trai</h3>
+            <p>Giá: 135.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Mặt Nạ Ngọc Trai', 135000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>💋 Son Kem Lì</h3>
+            <p>Giá: 180.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Son Kem Lì', 180000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>☀️ Kem Chống Nắng SPF50</h3>
+            <p>Giá: 250.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Kem Chống Nắng SPF50', 250000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>🛁 Tẩy Tế Bào Chết</h3>
+            <p>Giá: 120.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Tẩy Tế Bào Chết', 120000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>👀 Kem Mắt Trắng Sáng</h3>
+            <p>Giá: 195.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Kem Mắt Trắng Sáng', 195000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>🌙 Mặt Nạ Ngủ Dưỡng Ẩm</h3>
+            <p>Giá: 150.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Mặt Nạ Ngủ Dưỡng Ẩm', 150000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3>💧 Serum Dưỡng Da Tinh Chất</h3>
+            <p>Giá: 280.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Serum Dưỡng Da Tinh Chất', 280000)">Mua ngay</div>
+        </div>
+        <div class="product">
+            <h3> Tonner</h3>
+            <p>Giá: 220.000đ</p>
+            <div class="btn-buy" onclick="themVaoGio('Tonner', 120000)">Mua ngay</div>
+        </div>
+    </div>
+    <div id="gioHang">
+        <h2>🛒 Giỏ Hàng</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="danhSachGioHang"></tbody>
+        </table>
+        <p id="tongTien" style="text-align:right; font-weight:bold; margin-top:10px;"></p>
+    </div>
+
+    <script>
+        const gioHang = [];
+
+        function themVaoGio(tenSP, gia) {
+            const sanPham = gioHang.find(sp => sp.ten === tenSP);
+            if (sanPham) {
+                sanPham.soluong += 1;
+            } else {
+                gioHang.push({ten: tenSP, gia: gia, soluong: 1});
+            }
+            hienThiGioHang();
+        }
+
+        function tangSoLuong(index) {
+            gioHang[index].soluong += 1;
+            hienThiGioHang();
+        }
+
+        function giamSoLuong(index) {
+            if (gioHang[index].soluong > 1) {
+                gioHang[index].soluong -= 1;
+            } else {
+                gioHang.splice(index, 1);
+            }
+            hienThiGioHang();
+        }
+
+        function xoaSanPham(index) {
+            gioHang.splice(index, 1);
+            hienThiGioHang();
+        }
+
+        function hienThiGioHang() {
+            const tbody = document.getElementById('danhSachGioHang');
+            const tong = document.getElementById('tongTien');
+            tbody.innerHTML = '';
+            let tongTien = 0;
+
+            gioHang.forEach((sp, index) => {
+                const thanhTien = sp.gia * sp.soluong;
+                tongTien += thanhTien;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${index+1}</td>
+                        <td>${sp.ten}</td>
+                        <td>${sp.gia.toLocaleString()}đ</td>
+                        <td>
+                            <button class="qty-btn" onclick="giamSoLuong(${index})">-</button>
+                            ${sp.soluong}
+                            <button class="qty-btn" onclick="tangSoLuong(${index})">+</button>
+                        </td>
+                        <td>${thanhTien.toLocaleString()}đ</td>
+                        <td>
+                            <button class="qty-btn delete-btn" onclick="xoaSanPham(${index})">Xóa</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tong.innerHTML = `Tổng tiền: ${tongTien.toLocaleString()}đ`;
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

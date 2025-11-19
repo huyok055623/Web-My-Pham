@@ -1,0 +1,297 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fde4ec, #f8bbd0, #fce4ec);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.admin-header {
+  background-color: #f48fb1;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 10px rgba(236, 64, 122, 0.3);
+}
+
+/* Container Layout */
+.admin-container {
+  display: flex;
+  flex: 5;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: #fff0f6;
+  border-radius: 15px;
+  border: 2px solid #f8bbd0;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(244, 143, 177, 0.2);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #d81b60;
+  font-weight: 500;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.sidebar a:hover {
+  background: #f8bbd0;
+  color: #880e4f;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(244, 143, 177, 0.3);
+  border: 2px solid #f8bbd0;
+}
+
+.content h2 {
+  color: #c2185b;
+  margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  border-bottom: 2px dashed #f48fb1;
+  padding-bottom: 5px;
+}
+
+/* Stats Cards */
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 160px;
+  background: #fff0f6;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid #f8bbd0;
+  box-shadow: 0 3px 8px rgba(244, 143, 177, 0.2);
+  color: #ad1457;
+  font-weight: 500;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fffafc;
+}
+
+th, td {
+  border: 1px solid #f8bbd0;
+  padding: 12px 15px;
+  text-align: center;
+}
+
+th {
+  background-color: #f48fb1;
+  color: white;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: #fff0f6;
+}
+
+/* Buttons */
+button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+button.edit {
+  background: #f06292;
+  color: white;
+}
+
+button.delete {
+  background: #ec407a;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .stats {
+    flex-direction: column;
+  }
+}
+
+/* ========== Font & Nền ========== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fde4ec, #f8bbd0, #fce4ec);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  position: relative;
+}
+
+/* Hiệu ứng hoa văn vintage nhẹ */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url(f955cad34d006f734605fa67a9ec44ce.jpg);
+  opacity: 0.25;
+  z-index: -1;
+}
+
+/* ========== Khung đăng nhập ========== */
+.login-box {
+  background: #fff0f6;
+  border: 5px double #f48fb1;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(244, 143, 177, 0.4);
+  padding: 50px 40px;
+  width: 340px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.login-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(244, 143, 177, 0.5);
+}
+
+/* Trang trí tim nhỏ */
+.login-box::before {
+  content: "♡";
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 38px;
+  color: #ec407a;
+  background: #fff0f6;
+  border-radius: 50%;
+  padding: 5px 10px;
+  border: 3px solid #f48fb1;
+}
+
+/* ========== Tiêu đề ========== */
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: #c2185b;
+  font-size: 26px;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px #fff;
+}
+
+/* ========== Ô nhập ========== */
+input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border: 2px solid #f8bbd0;
+  border-radius: 12px;
+  background: #fffafc;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #ec407a;
+  box-shadow: 0 0 10px rgba(236, 64, 122, 0.4);
+}
+
+/* ========== Nút đăng nhập ========== */
+button {
+  width: 100%;
+  padding: 12px 15px;
+  background: linear-gradient(135deg, #f48fb1, #ec407a);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ec407a, #d81b60);
+  box-shadow: 0 4px 10px rgba(236, 64, 122, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ========== Thông báo lỗi ========== */
+#error {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #d32f2f;
+  font-style: italic;
+}
+
+/* ========== Hiệu ứng dễ thương khi focus ========== */
+input:focus::placeholder {
+  color: #ec407a;
+  opacity: 0.7;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 400px) {
+  .login-box {
+    width: 90%;
+    padding: 40px 25px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+}
+
+
+
