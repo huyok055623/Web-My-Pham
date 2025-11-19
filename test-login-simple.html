@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login Simple</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { padding: 8px; margin: 5px 0; width: 200px; }
+        button { padding: 8px 15px; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Simple Login Test</h1>
+    <form id="loginForm" novalidate>
+        <div>
+            <label>Email:</label><br>
+            <input type="email" id="email" name="email" required>
+            <span class="error-message" id="emailError"></span>
+        </div>
+        <div>
+            <label>Password:</label><br>
+            <input type="password" id="password" name="password" required>
+            <span class="error-message" id="passwordError"></span>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        console.log('Script loaded');
+        
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        
+        console.log('Form:', form);
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            console.log('Form submitted');
+            
+            const payload = {
+                action: 'login',
+                email: emailInput.value.trim(),
+                password: passwordInput.value
+            };
+            
+            console.log('Payload:', payload);
+            
+            try {
+                const resp = await fetch('./controller/AuthController.php?action=login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await resp.json();
+                console.log('Response:', data);
+                
+                if (data.success) {
+                    document.getElementById('result').innerHTML = '<p class="success">Success! Redirect: ' + data.redirect + '</p>';
+                    // Uncomment to test redirect: window.location.href = data.redirect;
+                } else {
+                    document.getElementById('result').innerHTML = '<p class="error">Error: ' + data.message + '</p>';
+                }
+            } catch (err) {
+                console.error('Error:', err);
+                document.getElementById('result').innerHTML = '<p class="error">Error: ' + err.message + '</p>';
+            }
+        });
+    </script>
+</body>
+</html>

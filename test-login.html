@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login</title>
+</head>
+<body>
+    <h1>Login Test</h1>
+    <form id="testForm">
+        <input type="text" id="email" placeholder="Email" value="admin@example.com">
+        <input type="text" id="password" placeholder="Password" value="123456">
+        <button type="submit">Nam Mô A Di Đà Phật</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                action: 'login',
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+            
+            try {
+                const resp = await fetch('./controller/AuthController.php?action=login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await resp.json();
+                document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                if (data.success) {
+                    alert('Success! Redirecting to: ' + data.redirect);
+                    // window.location.href = data.redirect;
+                }
+            } catch (err) {
+                document.getElementById('result').innerHTML = '<pre>' + err.message + '</pre>';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* ===================================== */
+/* === ĐỊNH DẠNG CHUNG TRANG SẢN PHẨM === */
+/* ===================================== */
+
+.page-title {
+    text-align: center;
+    color: var(--color-primary); /* Sử dụng màu hồng chủ đạo */
+    margin: 30px auto 20px;
+    font-size: 2.2em;
+    font-weight: bold;
+    font-family: var(--font-heading);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+    
+    /* Thiết lập Grid cho danh sách sản phẩm */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Mặc định 4 cột trên Desktop */
+    gap: 25px; /* Khoảng cách giữa các sản phẩm */
+}
+
+/* ------------------------------------- */
+/* === STYLE CHO TỪNG THẺ SẢN PHẨM (.product) === */
+/* ------------------------------------- */
+
+.product {
+    background-color: white;
+    padding: 20px 15px; 
+    border-radius: 10px; 
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5); /* Đổ bóng màu hồng */
+    border-color: var(--color-primary);
+}
+
+.product h3 {
+    font-size: 1.1em;
+    color: var(--color-text);
+    margin: 0 0 10px;
+    min-height: 40px; /* Giúp các thẻ có chiều cao tiêu đề đồng nhất */
+    font-weight: 600;
+}
+
+.product p {
+    color: var(--color-sale); /* Dùng màu sale (đỏ) cho giá */
+    font-size: 1.25em; 
+    font-weight: 700;
+    margin: 5px 0 15px;
+}
+
+/* ------------------------------------- */
+/* === STYLE CHO NÚT MUA HÀNG (.btn-buy) === */
+/* ------------------------------------- */
+
+.btn-buy {
+    background-color: var(--color-secondary); /* Màu Rose Gold/Nude */
+    color: white;
+    border: none;
+    padding: 10px 20px; 
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 20px; 
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-top: auto; /* Đẩy nút xuống cuối thẻ */
+}
+
+.btn-buy:hover {
+    background-color: var(--color-primary); /* Chuyển sang màu hồng chủ đạo khi hover */
+    transform: scale(1.05);
+}
+
+/* ===================================== */
+/* === RESPONSIVE CHO TRANG SẢN PHẨM === */
+/* ===================================== */
+
+/* Tablet lớn (3 cột) */
+@media (max-width: 1200px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+/* Tablet nhỏ/Mobile ngang (2 cột) */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+    .page-title {
+        font-size: 2em;
+        margin: 20px auto;
+    }
+}
+
+/* Mobile dọc (1 cột) */
+@media (max-width: 480px) {
+    .container {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    .product {
+        padding: 15px;
+    }
+}

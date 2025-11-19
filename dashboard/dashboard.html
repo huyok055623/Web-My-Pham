@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập quản trị</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="login-box">
+    <h2>Đăng nhập quản trị</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Tên đăng nhập" required>
+      <input type="password" id="password" placeholder="Mật khẩu" required>
+      <button type="submit">Đăng nhập</button>
+    </form>
+    <p id="error" style="color:red;"></p>
+  </div>
+  <script>
+    // Danh sách admin
+    const admins = [
+      { username: "Trúc Vy", password: "123" },
+      { username: "Hữu Phước", password: "123" },
+      { username: "Gia Huy", password: "123" },
+      { username: "Tường Anh", password: "123" }
+    ];
+
+    const form = document.getElementById("loginForm");
+    const error = document.getElementById("error");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const admin = admins.find(a => a.username === username && a.password === password);
+      if(admin){
+        // ✅ Lưu tên admin vào localStorage để sang trang chủ hiển thị
+        localStorage.setItem("loggedAdmin", admin.username);
+        // ✅ Chuyển sang trang admin
+        window.location.href = "admin.php";
+      } else {
+        error.textContent = "❌ Tên đăng nhập hoặc mật khẩu không đúng!";
+      }
+    });
+  </script>
+</body>
+</html>

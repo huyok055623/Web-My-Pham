@@ -3,11 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop Mỹ Phẩm 15 Sản Phẩm</title> 
-    <link rel="stylesheet" href="/index.css">
+    <title>Danh Sách Sản Phẩm - Shop Mỹ Phẩm</title>
+    <link rel="stylesheet" href="index.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="./navbar.css">
+    <link rel="stylesheet" href="./products.css">
+    <style>
+        /* CSS riêng cho products.html */
+        .page-title {
+            text-align: center;
+            color: #ff3399;
+            margin: 30px auto 20px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        /* Điều chỉnh Nav Bar link active nếu bạn muốn */
+        .navbar .nav-links li:nth-child(2) a {
+            background-color: #ff70b4;
+            color: white;
+        }
+        /* Cho sản phẩm có hình ảnh minh họa (nếu bạn thêm vào sau này) */
+        .product img {
+            height: auto;
+            max-height: 150px; /* Chiều cao cố định nếu muốn */
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
-    <header>🌸 Shop Mỹ Phẩm Cao Cấp 🌸</header>
+    <header>✨ Khám Phá Tất Cả Sản Phẩm ✨</header>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="products.html">Sản Phẩm</a></li>
+            <li><a href="#">Giới Thiệu</a></li>
+            <li><a href="#">Liên Hệ</a></li>
+        </ul>
+        <div class="nav-account">
+            <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> Giỏ Hàng</a>
+            <a href="#"><i class="fas fa-user-circle"></i> Tài Khoản</a>
+        </div>
+    </nav>
+    <h1 class="page-title">Tất Cả Sản Phẩm Cao Cấp</h1>
 
     <div class="container">
         <div class="product">
@@ -90,27 +129,39 @@
             <p>Giá: 220.000đ</p>
             <div class="btn-buy" onclick="themVaoGio('Tonner', 120000)">Mua ngay</div>
         </div>
-    </div>
-    <div id="gioHang">
-        <h2>🛒 Giỏ Hàng</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>STT</th>
-                    <th>Sản phẩm</th>
-                    <th>Giá</th>
-                    <th>Số lượng</th>
-                    <th>Thành tiền</th>
-                    <th>Hành động</th>
-                </tr>
-            </thead>
-            <tbody id="danhSachGioHang"></tbody>
-        </table>
-        <p id="tongTien" style="text-align:right; font-weight:bold; margin-top:10px;"></p>
-    </div>
+        </div>
 
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>Về Shop 🌸</h3>
+                <p>Cung cấp các sản phẩm mỹ phẩm cao cấp, chính hãng với giá tốt nhất.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Liên Kết Nhanh</h3>
+                <ul>
+                    <li><a href="#">Trang Chủ</a></li>
+                    <li><a href="#">Chính Sách Đổi Trả</a></li>
+                    <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Địa chỉ: 123 Đường Mỹ Phẩm, Quận 1, TP.HCM</p>
+                <p><i class="fas fa-phone"></i> Điện thoại: 0123 456 789</p>
+                <p><i class="fas fa-envelope"></i> Email: support@shopmypham.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Shop Mỹ Phẩm Cao Cấp | Design by Gemini
+        </div>
+    </footer>
     <script>
-        const gioHang = [];
+        let gioHang = JSON.parse(localStorage.getItem('gioHang')) || [];
+
+        function luuGioHang() {
+            localStorage.setItem('gioHang', JSON.stringify(gioHang));
+        }
 
         function themVaoGio(tenSP, gia) {
             const sanPham = gioHang.find(sp => sp.ten === tenSP);
@@ -119,65 +170,10 @@
             } else {
                 gioHang.push({ten: tenSP, gia: gia, soluong: 1});
             }
-            hienThiGioHang();
-        }
-
-        function tangSoLuong(index) {
-            gioHang[index].soluong += 1;
-            hienThiGioHang();
-        }
-
-        function giamSoLuong(index) {
-            if (gioHang[index].soluong > 1) {
-                gioHang[index].soluong -= 1;
-            } else {
-                gioHang.splice(index, 1);
-            }
-            hienThiGioHang();
-        }
-
-        function xoaSanPham(index) {
-            gioHang.splice(index, 1);
-            hienThiGioHang();
-        }
-
-        function hienThiGioHang() {
-            const tbody = document.getElementById('danhSachGioHang');
-            const tong = document.getElementById('tongTien');
-            tbody.innerHTML = '';
-            let tongTien = 0;
-
-            gioHang.forEach((sp, index) => {
-                const thanhTien = sp.gia * sp.soluong;
-                tongTien += thanhTien;
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${index+1}</td>
-                        <td>${sp.ten}</td>
-                        <td>${sp.gia.toLocaleString()}đ</td>
-                        <td>
-                            <button class="qty-btn" onclick="giamSoLuong(${index})">-</button>
-                            ${sp.soluong}
-                            <button class="qty-btn" onclick="tangSoLuong(${index})">+</button>
-                        </td>
-                        <td>${thanhTien.toLocaleString()}đ</td>
-                        <td>
-                            <button class="qty-btn delete-btn" onclick="xoaSanPham(${index})">Xóa</button>
-                        </td>
-                    </tr>
-                `;
-            });
-
-            tong.innerHTML = `Tổng tiền: ${tongTien.toLocaleString()}đ`;
+            luuGioHang();
+            // Không cần hienThiGioHang() trên trang này
+            alert(`Đã thêm ${tenSP} vào giỏ hàng!`);
         }
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-

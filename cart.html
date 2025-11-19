@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng Của Bạn</title>
+    <link rel="stylesheet" href="index.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="./navbar.css">
+    <style>
+        /* CSS riêng cho cart.html nếu cần, ví dụ căn giữa nội dung */
+        #gioHang {
+            margin-top: 50px;
+            min-height: 50vh; /* Giúp footer không bị đẩy lên quá cao */
+        }
+        /* Style cho nút Thanh toán */
+        .btn-checkout {
+            float: right;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #4CAF50; /* Màu xanh lá cây */
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            text-align: center;
+        }
+        .btn-checkout:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>🛒 Giỏ Hàng Của Bạn 🛒</header>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="#">Sản Phẩm</a></li>
+            <li><a href="#">Giới Thiệu</a></li>
+            <li><a href="#">Liên Hệ</a></li>
+        </ul>
+        <div class="nav-account">
+            <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> Giỏ Hàng</a>
+            <a href="#"><i class="fas fa-user-circle"></i> Tài Khoản</a>
+        </div>
+    </nav>
+    <div id="gioHang">
+        <h2>Thông tin Giỏ Hàng</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="danhSachGioHang">
+                </tbody>
+        </table>
+        <p id="tongTien" style="text-align:right; font-weight:bold; margin-top:10px;"></p>
+        <div class="btn-checkout" onclick="thanhToan()">Thanh Toán</div>
+        <div style="clear: both;"></div> </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>Về Shop 🌸</h3>
+                <p>Cung cấp các sản phẩm mỹ phẩm cao cấp, chính hãng với giá tốt nhất.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Liên Kết Nhanh</h3>
+                <ul>
+                    <li><a href="#">Trang Chủ</a></li>
+                    <li><a href="#">Chính Sách Đổi Trả</a></li>
+                    <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Địa chỉ: 123 Đường Mỹ Phẩm, Quận 1, TP.HCM</p>
+                <p><i class="fas fa-phone"></i> Điện thoại: 0123 456 789</p>
+                <p><i class="fas fa-envelope"></i> Email: support@shopmypham.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Shop Mỹ Phẩm Cao Cấp | Design by Gemini
+        </div>
+    </footer>
+    <script>
+        let gioHang = JSON.parse(localStorage.getItem('gioHang')) || [];
+
+        function luuGioHang() {
+            localStorage.setItem('gioHang', JSON.stringify(gioHang));
+        }
+
+        function themVaoGio(tenSP, gia) {
+            const sanPham = gioHang.find(sp => sp.ten === tenSP);
+            if (sanPham) {
+                sanPham.soluong += 1;
+            } else {
+                gioHang.push({ten: tenSP, gia: gia, soluong: 1});
+            }
+            luuGioHang();
+            hienThiGioHang();
+            // Thông báo nhỏ trên trang chủ khi thêm sản phẩm
+            alert(`Đã thêm ${tenSP} vào giỏ hàng!`);
+        }
+
+        function tangSoLuong(index) {
+            gioHang[index].soluong += 1;
+            luuGioHang();
+            hienThiGioHang();
+        }
+
+        function giamSoLuong(index) {
+            if (gioHang[index].soluong > 1) {
+                gioHang[index].soluong -= 1;
+            } else {
+                gioHang.splice(index, 1);
+            }
+            luuGioHang();
+            hienThiGioHang();
+        }
+
+        function xoaSanPham(index) {
+            if (confirm("Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?")) {
+                 gioHang.splice(index, 1);
+                 luuGioHang();
+                 hienThiGioHang();
+            }
+        }
+
+        function hienThiGioHang() {
+            const tbody = document.getElementById('danhSachGioHang');
+            const tong = document.getElementById('tongTien');
+            
+            // Chỉ chạy nếu các phần tử này tồn tại (để tương thích với cả index.html và cart.html)
+            if (!tbody || !tong) return; 
+
+            tbody.innerHTML = '';
+            let tongTien = 0;
+
+            if (gioHang.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="padding: 20px; color: #ff3399;">Giỏ hàng của bạn đang trống!</td></tr>`;
+                tong.innerHTML = `Tổng tiền: 0đ`;
+                return;
+            }
+
+            gioHang.forEach((sp, index) => {
+                const thanhTien = sp.gia * sp.soluong;
+                tongTien += thanhTien;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${index+1}</td>
+                        <td>${sp.ten}</td>
+                        <td>${sp.gia.toLocaleString()}đ</td>
+                        <td>
+                            <button class="qty-btn" onclick="giamSoLuong(${index})">-</button>
+                            ${sp.soluong}
+                            <button class="qty-btn" onclick="tangSoLuong(${index})">+</button>
+                        </td>
+                        <td>${thanhTien.toLocaleString()}đ</td>
+                        <td>
+                            <button class="qty-btn delete-btn" onclick="xoaSanPham(${index})">Xóa</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tong.innerHTML = `Tổng tiền: ${tongTien.toLocaleString()}đ`;
+        }
+        
+        function thanhToan() {
+            if (gioHang.length > 0) {
+                alert(`Tổng cộng ${gioHang.length} sản phẩm. Tổng tiền: ${tongTien.textContent}.\nCảm ơn bạn đã mua hàng!`);
+                gioHang = []; // Xóa giỏ hàng sau khi thanh toán
+                luuGioHang();
+                hienThiGioHang();
+            } else {
+                alert('Giỏ hàng của bạn trống, không thể thanh toán.');
+            }
+        }
+        
+        // Chỉ gọi hàm này khi trang đã tải xong
+        document.addEventListener('DOMContentLoaded', hienThiGioHang);
+
+    </script>
+</body>
+</html>
